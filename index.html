@@ -564,10 +564,10 @@
     .status-theme-draft .status-dot { background: #3b82f6; color: #3b82f6; }
 
     .status-theme-done .status-banner {
-      background: rgba(209, 250, 229, 0.6);
-      border-bottom-color: rgba(110, 231, 183, 0.55);
+      background: rgba(16, 185, 129, 0.15) !important;
+      border-bottom-color: rgba(16, 185, 129, 0.3) !important;
     }
-    .status-theme-done .status-banner-title { color: #065f46; }
+    .status-theme-done .status-banner-title { color: #065f46 !important; }
     .status-theme-done .status-dot { background: #10b981; color: #10b981; }
 
     .status-theme-custom .status-banner {
@@ -585,37 +585,41 @@
 
     .acct-table {
       width: 100%;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0 8px;
       min-width: 1010px;
       font-size: 14px;
     }
 
-    .acct-table th,
-    .acct-table td {
-      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
-      border-right: 1px solid rgba(148, 163, 184, 0.22);
-      padding: 10px 12px;
-      vertical-align: middle;
-      transition: background-color 0.2s, color 0.2s;
-    }
-
-    .acct-table th:last-child,
-    .acct-table td:last-child {
-      border-right: none;
-    }
-
-    .acct-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    .acct-table thead th {
-      background: rgba(255, 255, 255, 0.52);
+    .acct-table th {
+      padding: var(--space-2) var(--space-3);
       font-weight: 700;
       font-size: 13px;
-      color: var(--ink);
+      color: var(--ink-secondary);
       text-align: center;
       white-space: nowrap;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .acct-table td {
+      padding: 10px 12px;
+      vertical-align: middle;
+      background-color: rgba(255, 255, 255, 0.45);
+      border-top: 1px solid var(--glass-border-subtle);
+      border-bottom: 1px solid var(--glass-border-subtle);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    /* Round the outer corners of each row */
+    .acct-table tbody tr td:first-child {
+      border-left: 1px solid var(--glass-border-subtle);
+      border-top-left-radius: var(--radius);
+      border-bottom-left-radius: var(--radius);
+    }
+
+    .acct-table tbody tr td:last-child {
+      border-right: 1px solid var(--glass-border-subtle);
+      border-top-right-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
     }
 
     .acct-table thead th.col-company,
@@ -624,11 +628,11 @@
     }
 
     .acct-table tbody tr {
-      transition: background-color 0.15s;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
 
-    .acct-table tbody tr:hover {
-      background-color: rgba(255, 255, 255, 0.45);
+    .acct-table tbody tr:hover td {
+      background-color: rgba(255, 255, 255, 0.55);
     }
 
     .col-index {
@@ -660,27 +664,25 @@
       text-align: center;
     }
 
-    .col-forme.forme-checked,
-    .col-submit.submit-checked {
-      background-color: rgba(16, 185, 129, 0.18) !important;
-      color: #065f46;
-    }
 
+
+    /* N/A state turns soft neutral slate-grey background */
     .col-forme.forme-na {
-      background-color: rgba(15, 23, 42, 0.85) !important;
-      color: #f8fafc !important;
+      background-color: rgba(148, 163, 184, 0.22) !important;
+      color: var(--ink-secondary) !important;
     }
 
+    /* Target buttons inside N/A cells so they stand out elegantly on soft gray background */
     .col-forme.forme-na .na-toggle-btn.active-na {
-      background: #f1f5f9;
-      color: #0f172a;
-      border-color: #ffffff;
+      background: #475569;
+      color: #ffffff;
+      border-color: #334155;
     }
 
     .col-forme.forme-na .submit-check-btn.dimmed {
-      background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.35);
-      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.6);
+      border-color: rgba(148, 163, 184, 0.4);
+      color: #64748b;
       opacity: 0.95;
     }
 
@@ -694,7 +696,7 @@
     .na-toggle-btn {
       height: 26px;
       padding: 0 7px;
-      border-radius: 6px;
+      border-radius: 12px;
       border: 1px solid rgba(148, 163, 184, 0.45);
       background: rgba(255, 255, 255, 0.72);
       color: var(--muted);
@@ -751,9 +753,8 @@
     .col-year {
       width: 105px;
       text-align: center;
-      background: rgba(237, 233, 254, 0.5);
       font-weight: 700;
-      color: #3b0764;
+      transition: background-color 0.2s, color 0.2s;
     }
 
     .col-actions {
@@ -763,49 +764,73 @@
 
     /* Translucent cell color styling */
     .co-cell-B {
-      background-color: rgba(251, 207, 232, 0.65);
+      background-color: rgba(251, 207, 232, 0.65) !important;
       color: #be185d;
       font-weight: 700;
     }
 
     .co-cell-P {
-      background-color: rgba(254, 240, 138, 0.68);
+      background-color: rgba(254, 240, 138, 0.68) !important;
       color: #a16207;
       font-weight: 700;
     }
 
     .co-cell-SB {
-      background-color: rgba(186, 230, 253, 0.68);
+      background-color: rgba(186, 230, 253, 0.68) !important;
       color: #0369a1;
       font-weight: 700;
     }
 
     .data-cell-excel {
-      background-color: rgba(187, 247, 208, 0.65);
+      background-color: rgba(187, 247, 208, 0.65) !important;
       color: #166534;
       font-weight: 700;
     }
 
     .data-cell-qb {
-      background-color: rgba(254, 215, 170, 0.68);
+      background-color: rgba(254, 215, 170, 0.68) !important;
       color: #9a3412;
       font-weight: 700;
     }
 
     .data-cell-sql {
-      background-color: rgba(199, 210, 254, 0.68);
+      background-color: rgba(199, 210, 254, 0.68) !important;
       color: #3730a3;
       font-weight: 700;
     }
 
     .data-cell-other {
-      background-color: rgba(226, 232, 240, 0.65);
+      background-color: rgba(226, 232, 240, 0.65) !important;
       color: #1e293b;
       font-weight: 700;
     }
 
+    /* Unified premium Done / Checked soft translucent teal theme */
+    .forme-checked,
+    .submit-checked,
+    .done-cell-bg,
     .comment-done-bg {
-      background-color: rgba(220, 252, 231, 0.58);
+      background-color: rgba(16, 185, 129, 0.18) !important;
+      color: #065f46 !important;
+    }
+
+    /* Target inputs/controls inside unified green cells */
+    .forme-checked select,
+    .submit-checked select,
+    .done-cell-bg select,
+    .comment-done-bg select,
+    .done-cell-bg textarea,
+    .comment-done-bg textarea,
+    .forme-checked .cell-input,
+    .submit-checked .cell-input {
+      color: #065f46 !important;
+      font-weight: 700 !important;
+    }
+
+    .done-cell-bg .control {
+      background-color: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
     }
 
     /* Inline cell inputs */
@@ -815,18 +840,23 @@
       background: transparent;
       font: inherit;
       color: inherit;
-      padding: 4px 6px;
-      border-radius: 6px;
+      padding: 7px 8px;
+      border-radius: 8px;
       transition: background 0.15s, border-color 0.15s;
     }
 
     textarea.cell-input {
       resize: vertical;
       min-height: 32px;
+      height: 32px;
       line-height: 1.4;
       white-space: pre-wrap;
-      word-break: break-all;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      word-break: normal;
       font-family: inherit;
+      overflow-y: hidden;
+      padding: 7px 8px; /* Perfectly matching vertical padding! */
     }
 
     .cell-input:hover {
@@ -851,8 +881,9 @@
       color: inherit;
       text-align: center;
       text-align-last: center;
-      padding: 8px 4px;
+      padding: 7px 4px;
       cursor: pointer;
+      border-radius: 8px;
     }
 
     .cell-select:focus {
@@ -864,7 +895,7 @@
     .submit-check-btn {
       width: 26px;
       height: 26px;
-      border-radius: 6px;
+      border-radius: 50%;
       border: 2px solid #60a5fa;
       background: rgba(255, 255, 255, 0.85);
       color: #1d4ed8;
@@ -916,10 +947,32 @@
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-group">
-        <div class="brand-icon">AC</div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="width: 44px; height: 44px; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(59, 130, 246, 0.25));">
+          <!-- Cute crescent moon -->
+          <path d="M400 340A180 180 0 1 1 340 100a160 160 0 0 0 60 240z" fill="#fbbf24" />
+          <!-- Cute glowing star -->
+          <path d="M320 80l10 25 25 10-25 10-10 25-10-25-25-10 25-10z" fill="#fef08a" />
+          <!-- Small star near astronaut -->
+          <path d="M120 150l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fef08a" />
+          <!-- Cute astronaut head -->
+          <circle cx="240" cy="240" r="60" fill="#ffffff" stroke="#475569" stroke-width="8" />
+          <!-- Visor -->
+          <rect x="200" y="210" width="80" height="45" rx="20" fill="#1e293b" stroke="#475569" stroke-width="4" />
+          <ellipse cx="220" cy="225" rx="6" ry="10" fill="#ffffff" opacity="0.8" />
+          <!-- Astronaut body -->
+          <rect x="200" y="300" width="80" height="90" rx="25" fill="#f1f5f9" stroke="#475569" stroke-width="8" />
+          <!-- Backpack -->
+          <rect x="175" y="310" width="25" height="70" rx="10" fill="#cbd5e1" />
+          <!-- Small cute boots -->
+          <rect x="205" y="390" width="30" height="20" rx="10" fill="#cbd5e1" stroke="#475569" stroke-width="6" />
+          <rect x="245" y="390" width="30" height="20" rx="10" fill="#cbd5e1" stroke="#475569" stroke-width="6" />
+          <!-- Star balloon string -->
+          <path d="M260 330c10-20 20-20 30-40s10-30 20-50" fill="none" stroke="#475569" stroke-width="4" />
+          <!-- Cute red star balloon -->
+          <path d="M310 140l8 18 18 8-18 8-8 18-8-18-18-8 18-8z" fill="#f43f5e" stroke="#be185d" stroke-width="4" />
+        </svg>
         <div>
           <h1 class="app-title">Accounting Work Tracker</h1>
-          <p class="app-subtitle">按状态 (Status) 分区 · 按结账年份 (Year Ended) 分类管理</p>
         </div>
       </div>
 
@@ -1077,7 +1130,7 @@
 
       const defaultState = {
         dataOptions: ['SQL', 'Excel', 'QB'],
-        statusOptions: ['Not Yet Do', 'Pending', 'Draft', 'Done'],
+        statusOptions: ['Not Yet Do', 'Pending', 'Draft', 'Wait submit Form', 'Done'],
         years: ['2026'],
         selectedYear: 'ALL',
         selectedStatusView: 'ALL',
@@ -1104,14 +1157,39 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return JSON.parse(JSON.stringify(defaultState));
           const parsed = JSON.parse(raw);
+          
+          let statusOptions = Array.isArray(parsed.statusOptions) && parsed.statusOptions.length ? parsed.statusOptions : [...defaultState.statusOptions];
+          
+          // Map any old 'Wait submit Form' or '等Submit Form' to 'Wait submit Form' in statusOptions
+          statusOptions = statusOptions.map(opt => (opt === 'Wait submit Form' || opt === '等Submit Form') ? 'Wait submit Form' : opt);
+          
+          // Migration to insert 'Wait submit Form' right above 'Done' if missing
+          if (!statusOptions.includes('Wait submit Form')) {
+            const doneIndex = statusOptions.indexOf('Done');
+            if (doneIndex !== -1) {
+              statusOptions.splice(doneIndex, 0, 'Wait submit Form');
+            } else {
+              statusOptions.push('Wait submit Form');
+            }
+          }
+
+          // Also map in records!
+          const migratedRecords = Array.isArray(parsed.records) ? parsed.records.map(rec => {
+            const normalized = normalizeRecord(rec);
+            if (normalized.status === 'Wait submit Form' || normalized.status === '等Submit Form') {
+              normalized.status = 'Wait submit Form';
+            }
+            return normalized;
+          }) : [];
+
           return {
             dataOptions: Array.isArray(parsed.dataOptions) && parsed.dataOptions.length ? parsed.dataOptions : [...defaultState.dataOptions],
-            statusOptions: Array.isArray(parsed.statusOptions) && parsed.statusOptions.length ? parsed.statusOptions : [...defaultState.statusOptions],
+            statusOptions: statusOptions,
             years: Array.isArray(parsed.years) && parsed.years.length ? parsed.years : [...defaultState.years],
             selectedYear: parsed.selectedYear || 'ALL',
             selectedStatusView: parsed.selectedStatusView || 'ALL',
             selectedCoView: parsed.selectedCoView || 'ALL',
-            records: Array.isArray(parsed.records) ? parsed.records.map(normalizeRecord) : []
+            records: migratedRecords
           };
         } catch (e) {
           return JSON.parse(JSON.stringify(defaultState));
@@ -1191,6 +1269,26 @@
         return 'status-theme-custom';
       }
 
+      function getYearColorStyles(yearStr) {
+        const yr = String(yearStr).trim();
+        let hash = 0;
+        for (let i = 0; i < yr.length; i++) {
+          hash = yr.charCodeAt(i) + ((hash << 5) - hash);
+        }
+        const index = Math.abs(hash) % 8;
+        const styles = [
+          { bg: 'rgba(237, 233, 254, 0.65)', color: '#5b21b6' }, // Purple
+          { bg: 'rgba(254, 243, 199, 0.65)', color: '#92400e' }, // Amber
+          { bg: 'rgba(219, 234, 254, 0.65)', color: '#1e40af' }, // Blue
+          { bg: 'rgba(253, 224, 71, 0.35)',  color: '#854d0e' }, // Yellow
+          { bg: 'rgba(251, 207, 232, 0.65)', color: '#9d174d' }, // Pink
+          { bg: 'rgba(204, 251, 241, 0.65)', color: '#0f766e' }, // Teal
+          { bg: 'rgba(254, 226, 226, 0.65)', color: '#b91c1c' }, // Red
+          { bg: 'rgba(240, 253, 244, 0.65)', color: '#166534' }  // Green
+        ];
+        return styles[index];
+      }
+
       function getDataCellClass(dataVal) {
         const norm = String(dataVal).trim().toLowerCase();
         if (norm === 'excel') return 'data-cell-excel';
@@ -1207,7 +1305,22 @@
       }
 
       function renderYearTabs() {
-        const allYears = Array.from(new Set([...state.years, ...state.records.map(r => r.yearEnded).filter(Boolean)])).sort();
+        const recordYears = state.records.map(r => r.yearEnded).filter(Boolean);
+        
+        // If the selected Year has no records at all and is not ALL, reset selectedYear to ALL
+        if (state.selectedYear !== 'ALL' && !recordYears.includes(state.selectedYear)) {
+          state.selectedYear = 'ALL';
+        }
+        
+        const extraYears = [];
+        if (state.selectedYear !== 'ALL') {
+          extraYears.push(state.selectedYear);
+        }
+        if (recordYears.length === 0 && extraYears.length === 0) {
+          extraYears.push('2026');
+        }
+        
+        const allYears = Array.from(new Set([...recordYears, ...extraYears])).sort();
         state.years = allYears;
 
         let html = `<button type="button" class="year-tab ${state.selectedYear === 'ALL' ? 'active' : ''}" data-year="ALL">全部年份 (All)</button>`;
@@ -1306,6 +1419,7 @@
               const dataClass = getDataCellClass(row.data);
               const commentDoneClass = isDoneSection ? 'comment-done-bg' : '';
               const mitrsVal = row.mitrs !== undefined ? row.mitrs : getDefaultMitrsForCo(row.co);
+              const yrStyle = getYearColorStyles(row.yearEnded);
 
               const coOptionsHtml = [
                 { val: 'B', label: 'B' },
@@ -1324,8 +1438,11 @@
               return `
                 <tr data-id="${escapeHtml(row.id)}">
                   <td class="col-index">${idx + 1}</td>
-                  <td class="col-company">
-                    <input type="text" class="cell-input js-edit-company" value="${escapeHtml(row.company)}" aria-label="Company Name">
+                  <td class="col-company ${isDoneSection ? 'done-cell-bg' : ''}">
+                    <textarea class="cell-input js-edit-company" placeholder="输入公司名称..." aria-label="Company Name">${escapeHtml(row.company)}</textarea>
+                  </td>
+                  <td class="col-year" style="background-color: ${yrStyle.bg} !important; color: ${yrStyle.color} !important;">
+                    <input type="text" class="cell-input js-edit-year" value="${escapeHtml(row.yearEnded)}" style="text-align:center; font-weight:700;" aria-label="Year Ended">
                   </td>
                   <td class="col-co ${coClass}">
                     <select class="cell-select js-edit-co" title="B: Sole Prop, P: Partner, SB: Sdn Bhd" aria-label="Co Type">
@@ -1362,16 +1479,13 @@
                       ${row.submitForm === 'yes' ? '✓' : ''}
                     </button>
                   </td>
-                  <td class="col-status">
+                  <td class="col-status ${isDoneSection ? 'done-cell-bg' : ''}">
                     <select class="control js-edit-status" style="padding:4px 8px; font-size:13px; font-weight:600;" aria-label="Status">
                       ${statusOptionsHtml}
                     </select>
                   </td>
                   <td class="col-comment ${commentDoneClass}">
                     <textarea class="cell-input js-edit-comment" placeholder="添加备注..." aria-label="Comment" style="${isDoneSection ? 'font-weight:700; color:#14532d;' : ''}">${escapeHtml(row.comment)}</textarea>
-                  </td>
-                  <td class="col-year">
-                    <input type="text" class="cell-input js-edit-year" value="${escapeHtml(row.yearEnded)}" style="text-align:center; font-weight:700;" aria-label="Year Ended">
                   </td>
                   <td class="col-actions">
                     <button type="button" class="delete-row-btn js-delete-row" title="删除此行" aria-label="删除记录">✕</button>
@@ -1387,6 +1501,7 @@
                     <tr>
                       <th class="col-index">#</th>
                       <th class="col-company">Company</th>
+                      <th class="col-year">Year Ended</th>
                       <th class="col-co" title="B=Sole Prop, P=Partner, SB=Sdn Bhd">Co</th>
                       <th class="col-data">Data</th>
                       <th class="col-forme">Form E</th>
@@ -1394,7 +1509,6 @@
                       <th class="col-submit">Submit Form</th>
                       <th class="col-status">Status</th>
                       <th class="col-comment">Comment</th>
-                      <th class="col-year">Year Ended</th>
                       <th class="col-actions"></th>
                     </tr>
                   </thead>
@@ -1420,6 +1534,11 @@
         });
 
         statusSectionsContainer.innerHTML = sectionsHtml;
+
+        // Auto-resize textareas to match initial content height on render
+        document.querySelectorAll('.acct-table textarea.cell-input').forEach(el => {
+          autoResizeTextarea(el);
+        });
       }
 
       function renderAll() {
@@ -1723,6 +1842,22 @@
           saveState();
           renderAll();
           return;
+        }
+      });
+
+      // Auto-resize helper function
+      function autoResizeTextarea(el) {
+        if (!el) return;
+        el.style.height = '32px'; /* Perfect matching default height! */
+        if (el.scrollHeight > 32) {
+          el.style.height = el.scrollHeight + 'px';
+        }
+      }
+
+      // Auto resize on input
+      statusSectionsContainer.addEventListener('input', (e) => {
+        if (e.target.classList.contains('js-edit-comment') || e.target.classList.contains('js-edit-company')) {
+          autoResizeTextarea(e.target);
         }
       });
 
